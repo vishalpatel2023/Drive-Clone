@@ -8,6 +8,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
 
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -54,10 +55,13 @@
                     Cancel
                 </button>
             </form>
-
-            <button onclick="hidePopUp()">
-                Close
+            
+            <button 
+                class="absolute top-4 right-4 text-gray-500 text-xl cursor-pointer z-50"
+                onclick="hidePopUp()">
+                <i class="ri-close-large-line"></i>
             </button>
+
         </div>
 
     </main>
