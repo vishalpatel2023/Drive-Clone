@@ -1,6 +1,7 @@
 require('dotenv').config();
 const cloudinary = require('./config/cloudinary');
 
+// just for testing (whether i am able to connect to cloudinary or not)
 async function runTest() {
     try {
         console.log("Attempting to talk to Cloudinary...");

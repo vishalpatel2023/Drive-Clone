@@ -9,6 +9,7 @@
 // // module.exports = router;
 
 
+
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
@@ -17,16 +18,14 @@ const fileModel = require('../models/file.model');
 const authMiddleware = require('../middlewares/auth');
 const fs = require('fs'); // Built-in Node module to handle the file system
 
-// Use Disk Storage instead of Memory Storage to avoid Stream Timeouts
-// const upload = multer({ dest: 'temp-uploads/' });
 
-// Configure Multer to keep the original filename and extension
+// configure Multer to keep the original filename and extension
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, 'temp-uploads/');
     },
     filename: (req, file, cb) => {
-        // This ensures the temporary file keeps its .txt, .pdf, etc. extension
+        // this ensures the temporary file keeps its .txt, .pdf, etc. extension
         cb(null, file.originalname); 
     }
 });
@@ -38,11 +37,11 @@ router.get('/', (req, res) => {
     res.render('index');
 });
 
-// 1. Protect the home route
+// 1.Protect the home route
 router.get('/home', authMiddleware, async (req, res) => {
     try {
         const userFiles = await fileModel.find({ user: req.user._id });
-        // Pass both the files AND the user data to the template
+        // Passing both the files AND the user data to the template
         res.render('home', { files: userFiles, user: req.user });
     } catch (error) {
         console.error(error);
@@ -96,7 +95,7 @@ router.post('/delete-file/:id', authMiddleware, async (req, res) => {
     try {
         const fileId = req.params.id;
         
-        // Find the file in the database to get its Cloudinary publicId
+        // Finding the file in the database to get its Cloudinary publicId
         const file = await fileModel.findOne({ _id: fileId, user: req.user._id });
 
         if (!file) {
