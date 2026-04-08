@@ -115,4 +115,13 @@ router.post(
   },
 );
 
+// Logout Route
+router.get("/logout", (req, res) => {
+    // Clear the cookie that holds the JWT token
+    res.clearCookie("token");
+    // Redirect the user back to the landing page
+    res.redirect("/");
+});
+
+
 module.exports = router;

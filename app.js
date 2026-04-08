@@ -1,18 +1,22 @@
 const express = require('express');
-const userRouter = require('./routes/user.routes');
 const dotenv = require('dotenv');
-
-dotenv.config();
-
-const indexRouter = require('./routes/index.routes');
 
 const cookieParser = require('cookie-parser');
 
 const connectToDB = require('./config/db');
 
+
+const userRouter = require('./routes/user.routes');
+
+const indexRouter = require('./routes/index.routes');
+
+dotenv.config();
+
 connectToDB();
 
 const app = express();
+
+app.set('view engine','ejs'); //do this before any routes
 
 
 app.use(express.json());
@@ -22,9 +26,7 @@ app.use(cookieParser());
 app.use(express.urlencoded({extended:true}));
 
 app.use('/',indexRouter);
-app.use('/user',indexRouter);
-
-app.set('view engine','ejs');
+// app.use('/user',indexRouter);
 
 app.use('/user',userRouter); //it means /user/test
 
