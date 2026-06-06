@@ -1,15 +1,3 @@
-// // const express = require('express')
-// // const router = express.Router();
-
-
-// // router.get('/home',(req,res)=>{
-// //     res.render('home');
-// // })
-
-// // module.exports = router;
-
-
-
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
@@ -72,7 +60,7 @@ router.post('/upload-file', authMiddleware, upload.single('file'), async (req, r
             publicId: result.public_id
         });
 
-        // Clean up: Delete the temporary file from your local folder
+        // Clean up: Delete the temporary file from my local folder
         fs.unlinkSync(req.file.path);
 
         // Refresh the page
@@ -103,8 +91,8 @@ router.post('/delete-file/:id', authMiddleware, async (req, res) => {
         }
 
         // Delete the file from Cloudinary
-        // Note: Cloudinary categorizes text/PDFs as 'raw' and pictures as 'image'. 
         // We tell it to try deleting both just to be absolutely safe!
+
         await cloudinary.uploader.destroy(file.publicId, { resource_type: 'raw' });
         await cloudinary.uploader.destroy(file.publicId, { resource_type: 'image' });
 

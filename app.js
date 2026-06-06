@@ -16,7 +16,7 @@ connectToDB();
 
 const app = express();
 
-app.set('view engine','ejs'); //do this before any routes
+app.set('view engine','ejs'); //doing this before any routes
 
 
 app.use(express.json());

@@ -34,3 +34,4 @@ public/uploads/*
 # Build/Dist folders (if you use TypeScript or Babel later)
 dist/
 build/
+info.txt

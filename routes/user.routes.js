@@ -76,7 +76,7 @@ router.post(
 
     if (!user) {
       return res.status(400).json({
-        message: "Invalid username or password", //this is critical for security don't specify the exact reason for failure
+        message: "Invalid username or password",
       });
     }
 
@@ -84,7 +84,7 @@ router.post(
 
     if (!isMatch) {
       return res.status(400).json({
-        message: "Invalid username or password", //this is critical for security don't specify the exact reason for failure
+        message: "Invalid username or password",
       });
     }
 
